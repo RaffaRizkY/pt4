@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Natasya 🎀✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        /* Gaya Dasar */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Kotak Kaca */
+        .container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: all 0.5s ease;
+        }
+
+        h1 { font-family: 'Sacramento', cursive; font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        p { margin-bottom: 20px; font-size: 1rem; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+
+        input {
+            width: 80%; padding: 10px; border-radius: 20px; border: none; outline: none;
+            margin-bottom: 15px; text-align: center; background: rgba(255, 255, 255, 0.9); color: #333;
+        }
+
+        .btn {
+            background: #fff; color: #ff758c; border: none; padding: 10px 25px;
+            border-radius: 25px; font-weight: bold; cursor: pointer; margin: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .btn:active { transform: scale(0.95); }
+        
+        /* Tombol PAP beda warna */
+        .btn-pap { background: #ffcccb; color: #d64d4d; }
+
+        .hidden { display: none; }
+
+        /* Teks Gombalan */
+        #gombalan-text {
+            font-size: 1.1rem; font-weight: 600; margin-top: 15px; min-height: 50px;
+            color: #5a3e36; /* Coklat tua biar kebaca */
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.5);
+            transition: opacity 0.5s;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="hehe.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="section-1">
+        <h1>Halo Natasya 🎀✨</h1>
+        <p>Ada paket anti-badmood buat kamu. Siap buka?</p>
+        <button class="btn" onclick="startMusic()">Gas Buka! 🚀</button>
+    </div>
+
+    <div class="container hidden" id="section-2">
+        <h1>Eits, bentar 🗿</h1>
+        <p>Siapa cowok ganteng sayang banget sama kamu?</p>
+        <input type="text" id="jawaban" placeholder="Jawab panggilan sayang...">
+        <br>
+        <button class="btn" onclick="cekJawaban()">Cek Jawaban</button>
+        <p id="error-msg" style="color: #ffeb3b; font-size: 0.9rem; margin-top: 10px; text-shadow: 1px 1px 2px black;"></p>
+    </div>
+
+    <div class="container hidden" id="section-3">
+        <h1>Mode Salting: ON 😍</h1>
+        <p>Klik tombol di bawah kalo mulai bosen lagi!</p>
+        
+        <button class="btn" onclick="generateGombal()">Pencet Aku Sayang 😡</button>
+        
+        <button class="btn btn-pap" onclick="mintaPap()">Kangen Liat Muka Kamu 👉👈</button>
+        
+        <div id="gombalan-text"></div>
+    </div>
+
+    <script>
+        const gombalan = [
+            "Kamu tuh ibarat koneksi 5G, bikin hati aku ngebut terus! 🚀",
+            "Kerjaan aku numpuk, tapi kok yang dipikirin kamu terus ya? 🤔",
+            "Jangan sering senyum depan HP, nanti HP-nya diabetes loh manis banget wkwk",
+            "Cita-cita aku sederhana: bikin kamu gak bosen seharian 🗿",
+            "Aku rela jadi badut, asal kamu yang ketawa 🤡✨",
+            "Tau gak bedanya kamu sama tugas? Tugas bikin pusing, kamu bikin salting 😍",
+            "Definisi cantik: Natasya pas lagi gak badmood (bercanda sayang wkwk) ✌️"
+        ];
+
+        function startMusic() {
+            var music = document.getElementById("bg-music");
+            music.play().catch(e => console.log("Audio gagal: " + e));
+            document.getElementById("section-1").classList.add("hidden");
+            document.getElementById("section-2").classList.remove("hidden");
+        }
+
+        function cekJawaban() {
+            var jawab = document.getElementById("jawaban").value.toLowerCase();
+            // Jawaban yang bener: aku, kamu, sayang, bre, atau nama panggilan kalian
+            if (jawab.includes("aku") || jawab.includes("kamu") || jawab.includes("sayang") || jawab.includes("bre")) { 
+                document.getElementById("section-2").classList.add("hidden");
+                document.getElementById("section-3").classList.remove("hidden");
+                // PASTIIN INI KOSONG PAS AWAL MASUK
+                document.getElementById("gombalan-text").innerHTML = ""; 
+            } else {
+                document.getElementById("error-msg").innerHTML = "Salah woi! Jawabannya pasti 'aku' wkwk 🗿";
+            }
+        }
+
+        function generateGombal() {
+            var random = Math.floor(Math.random() * gombalan.length);
+            document.getElementById("gombalan-text").innerHTML = gombalan[random];
+            
+            // Animasi tombol biar lucu
+            var btn = document.querySelector("#section-3 .btn");
+            btn.style.transform = "scale(1.1)";
+            setTimeout(() => btn.style.transform = "scale(1)", 200);
+        }
+
+        function mintaPap() {
+            // Pake confirm biar ada pilihan Yes/No
+            var mau = confirm("Udah lama gak liat muka kamu secara live nih bre... 🗿\n\nBoleh kali pap tipis-tipis buat obat kangen hehe. (Klik OK kalo boleh, Cancel kalo belum mandi wkwk)");
+            
+            if(mau) {
+                alert("Asiik! Ditunggu di WA ya sayang 📸✨");
+            } else {
+                alert("Yah... yaudah deh, pake foto lama aja buat bayanginnya 🗿");
+            }
+        }
+    </script>
+</body>
+</html>
